@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head><meta charset="utf-8"><title>Dashboard - flask_app_login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <main class="card">
+    <h1>Welkom, {{ user }} <span class="badge">v{{ version }}</span></h1>
+    <p>Je bent succesvol ingelogd op <strong>flask_app_login</strong>.</p>
+    <p class="links"><a href="/logout">Uitloggen</a></p>
+  </main>
+</body>
+</html>

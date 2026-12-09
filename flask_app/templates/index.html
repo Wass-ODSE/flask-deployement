@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>flask_app</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>flask_app <span class="badge">v{{ info.version }}</span></h1>
+    <p>Gedeployed vanuit GitHub op een Linux-server in CML.</p>
+    <table>
+      <tr><th>Hostname</th><td>{{ info.hostname }}</td></tr>
+      <tr><th>Server IP</th><td>{{ info.server_ip }}</td></tr>
+      <tr><th>Jouw IP (client)</th><td>{{ info.client_ip }}</td></tr>
+      <tr><th>Servertijd</th><td>{{ info.time }}</td></tr>
+    </table>
+    <p class="links"><a href="/health">/health</a> · <a href="/api/info">/api/info</a></p>
+  </main>
+</body>
+</html>
