@@ -5,7 +5,7 @@ from datetime import datetime
 
 from flask import Flask, jsonify, render_template, request
 
-APP_VERSION = os.environ.get("APP_VERSION", "2.0")
+APP_VERSION = os.environ.get("APP_VERSION", "3.0")
 PORT = int(os.environ.get("PORT", 5050))
 
 app = Flask(__name__)
