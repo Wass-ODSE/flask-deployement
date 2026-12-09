@@ -7,6 +7,7 @@ REPO_URL="${REPO_URL:-https://github.com/GITHUB-GEBRUIKER/flask-deployment.git}"
 BRANCH="${BRANCH:-main}"
 SRC="$BASE_DIR/src"
 APP_VERSION="${APP_VERSION:-}"
+DOCKER_BUILD_OPTS="${DOCKER_BUILD_OPTS:-}"   # optioneel, bv. "--network host" achter een proxy
 SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
 declare -A PORTS=( [flask_app]=5050 [flask_app_login]=5051 )
 
@@ -28,7 +29,7 @@ for app in flask_app flask_app_login; do
     port=${PORTS[$app]}
 
     echo "=== Stap 3: image bouwen voor $app ==="
-    $SUDO docker build -q -t "$image:$COMMIT" -t "$image:latest" "$SRC/$app"
+    $SUDO docker build -q ${DOCKER_BUILD_OPTS:-} -t "$image:$COMMIT" -t "$image:latest" "$SRC/$app"
 
     echo "=== Stap 4: vorige container $container stoppen en verwijderen ==="
     $SUDO docker rm -f "$container" >/dev/null 2>&1 && echo "  oude container verwijderd" || echo "  geen vorige container"

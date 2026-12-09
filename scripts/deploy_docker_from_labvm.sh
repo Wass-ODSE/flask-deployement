@@ -12,7 +12,7 @@ SCRIPT="$(dirname "$0")/deploy_docker.sh"
 ENV="REPO_URL=$REPO_URL BRANCH=$BRANCH"
 
 if [ "$TARGET" = "local" ]; then
-    env REPO_URL="$REPO_URL" BRANCH="$BRANCH" bash "$SCRIPT"
+    env REPO_URL="$REPO_URL" BRANCH="$BRANCH" DOCKER_BUILD_OPTS="${DOCKER_BUILD_OPTS:-}" bash "$SCRIPT"
 else
     ssh -p "$SSH_PORT" -o StrictHostKeyChecking=accept-new "$TARGET" "$ENV bash -s" < "$SCRIPT"
 fi
