@@ -11,10 +11,11 @@ DOCKER_BUILD_OPTS="${DOCKER_BUILD_OPTS:-}"   # optioneel, bv. "--network host" a
 SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
 declare -A PORTS=( [flask_app]=5050 [flask_app_login]=5051 )
 
-echo "=== Stap 1: prep-script uitvoeren ==="
-if [ -f "$SRC/scripts/prep_docker.sh" ]; then bash "$SRC/scripts/prep_docker.sh"; else bash "$(dirname "$0")/prep_docker.sh"; fi
-
-echo "=== Stap 2: laatste versie van GitHub ophalen ==="
+# Eerst de code ophalen: dit script komt via ssh binnen (bash -s), dus prep_docker.sh
+# bestaat pas op de server nadat de repository gekloond is.
+echo "=== Stap 1: laatste versie van GitHub ophalen ==="
+command -v git >/dev/null || { $SUDO apt-get update -y; $SUDO apt-get install -y git; }
+mkdir -p "$BASE_DIR"
 if [ -d "$SRC/.git" ]; then
     git -C "$SRC" fetch --quiet origin && git -C "$SRC" reset --hard --quiet "origin/$BRANCH"
 else
@@ -22,6 +23,9 @@ else
 fi
 COMMIT=$(git -C "$SRC" rev-parse --short HEAD)
 echo "Commit: $(git -C "$SRC" log -1 --format='%h %s')"
+
+echo "=== Stap 2: prep-script uitvoeren ==="
+bash "$SRC/scripts/prep_docker.sh"
 
 for app in flask_app flask_app_login; do
     image="${app//_/-}-image"

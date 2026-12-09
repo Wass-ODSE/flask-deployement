@@ -14,5 +14,6 @@ ENV="REPO_URL=$REPO_URL BRANCH=$BRANCH"
 if [ "$TARGET" = "local" ]; then
     env REPO_URL="$REPO_URL" BRANCH="$BRANCH" DOCKER_BUILD_OPTS="${DOCKER_BUILD_OPTS:-}" bash "$SCRIPT"
 else
-    ssh -p "$SSH_PORT" -o StrictHostKeyChecking=accept-new "$TARGET" "$ENV bash -s" < "$SCRIPT"
+    # tr verwijdert Windows-regeleinden (CRLF), anders struikelt bash op de server erover
+    tr -d '\r' < "$SCRIPT" | ssh -p "$SSH_PORT" -o StrictHostKeyChecking=accept-new "$TARGET" "$ENV bash -s"
 fi
