@@ -32,7 +32,12 @@ for app in flask_app flask_app_login; do
     $SUDO docker build -q ${DOCKER_BUILD_OPTS:-} -t "$image:$COMMIT" -t "$image:latest" "$SRC/$app"
 
     echo "=== Stap 4: vorige container $container stoppen en verwijderen ==="
-    $SUDO docker rm -f "$container" >/dev/null 2>&1 && echo "  oude container verwijderd" || echo "  geen vorige container"
+    if [ -n "$($SUDO docker ps -aq --filter "name=^${container}$")" ]; then
+        $SUDO docker stop "$container" >/dev/null && $SUDO docker rm "$container" >/dev/null
+        echo "  oude container $container gestopt en verwijderd"
+    else
+        echo "  geen vorige container"
+    fi
 
     echo "=== Stap 5: nieuwe container starten ($port:$port) ==="
     $SUDO docker run -d --name "$container" --restart unless-stopped \

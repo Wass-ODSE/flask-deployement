@@ -5,7 +5,7 @@ from functools import wraps
 from flask import Flask, flash, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
-APP_VERSION = os.environ.get("APP_VERSION", "1.0")
+APP_VERSION = os.environ.get("APP_VERSION", "2.0")
 PORT = int(os.environ.get("PORT", 5051))
 
 app = Flask(__name__)
