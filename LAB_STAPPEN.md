@@ -13,7 +13,7 @@ De code staat op https://github.com/Wass-ODSE/flask-deployement
 show ip interface brief
 show ip route
 ping 10.10.20.254
-ping 8.8.8.8
+telnet 1.1.1.1 80
 ```
 Lukt `ping 10.10.20.254` niet? Zoek dan de juiste gateway van 10.10.20.0/24 op (vraag het eventueel aan de docent)
 en pas de regel `ip route 0.0.0.0 0.0.0.0 <gateway>` aan.
@@ -27,9 +27,10 @@ ip a                     # ens2 moet 10.123.0.254/24 hebben
 sudo nano /etc/netplan/50-cloud-init.yaml   # indien nodig: inhoud van router/ubuntu-te-netplan.yaml
 sudo netplan apply
 ping -c 3 10.123.0.1
-ping -c 3 8.8.8.8        # 📸 internet via Dynamic NAT (PAT)
+curl -I https://github.com   # 📸 internet via Dynamic NAT (PAT); ping naar internet is geblokkeerd
 sudo systemctl enable --now ssh
 ```
+Let op: de sandbox blokkeert DNS naar 8.8.8.8/1.1.1.1. Gebruik de DNS-servers van de sandbox (10.17.248.11 en 10.17.248.12).
 
 ## 4. client-1 (Alpine) en server-1 (Tiny Core)
 Voer de commando's uit `router/client-1-alpine.sh` en `router/server-1-tinycore.sh` uit.
