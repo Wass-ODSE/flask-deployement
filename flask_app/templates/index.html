@@ -16,7 +16,20 @@
       <tr><th>Jouw IP (client)</th><td>{{ info.client_ip }}</td></tr>
       <tr><th>Servertijd</th><td>{{ info.time }}</td></tr>
     </table>
-    <p class="links"><a href="/health">/health</a> · <a href="/api/info">/api/info</a></p>
+
+    <h2>Locatie en temperatuur</h2>
+    {% if loc.error %}
+    <p class="error">{{ loc.error }}</p>
+    {% else %}
+    <table>
+      <tr><th>Opgezocht IP</th><td>{{ loc.ip }} <small>({{ loc.bron }})</small></td></tr>
+      <tr><th>Locatie</th><td>{{ loc.city }}, {{ loc.region }}, {{ loc.country }}</td></tr>
+      <tr><th>Temperatuur</th><td><strong>{{ loc.temperature }} °C</strong> · wind {{ loc.wind }} km/u <small>(gemeten {{ loc.measured }})</small></td></tr>
+    </table>
+    <iframe class="map" src="{{ loc.map_url }}" title="Kaart van {{ loc.city }}"></iframe>
+    <p class="small">Bronnen: ipwho.is / ip-api.com (locatie), Open-Meteo (weer), OpenStreetMap (kaart).</p>
+    {% endif %}
+    <p class="links"><a href="/health">/health</a> · <a href="/api/info">/api/info</a> · <a href="/api/location">/api/location</a></p>
   </main>
 </body>
 </html>
