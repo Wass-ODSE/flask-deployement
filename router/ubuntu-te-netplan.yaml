@@ -1,9 +1,9 @@
-# /etc/netplan/50-cloud-init.yaml op ubuntu-te (indien nog geen vast IP)
-# Toepassen met: sudo netplan apply
+# ubuntu-te: /etc/netplan/50-cloud-init.yaml  -> sudo netplan apply
 network:
   version: 2
   ethernets:
     ens2:
+      dhcp4: false
       addresses: [10.123.0.254/24]
       routes:
         - to: default

@@ -30,14 +30,16 @@ tests/e2e_test.sh       end-to-end test (intern + extern)
 ## Netwerk (CML)
 
 ```
-LABVM ── fysiek netwerk ── External Connector ── E0/0 (DHCP) router-1 E0/1 (10.123.0.1)
+pc/devbox (VPN) ── ext-conn-0 ── unmanaged-switch-0 ── E0/0 10.10.20.1 router-1 E0/1 10.123.0.1
                                                                   │
                                                           SW2 (10.123.0.251)
                                       ┌───────────────────────────┼───────────────┐
                                server-1 .252                client-1 .253    ubuntu-te .254
 ```
 
-Configureer router-1 met `router/router-1.cfg`. Port 5050 is in CML gereserveerd, daarom gebruiken
+Configureer router-1 met `router/router-1.cfg` (vast IP 10.10.20.1, default route naar 10.10.20.254, PAT, static PAT),
+SW2 met `router/SW2.cfg`, ubuntu-te met `router/ubuntu-te-netplan.yaml`, client-1 met `router/client-1-alpine.sh`.
+Zie `LAB_STAPPEN.md` voor de volledige volgorde. Port 5050 is in CML gereserveerd, daarom gebruiken
 we extern 50505 (flask_app), 50506 (flask_app_login) en 2222 (SSH naar ubuntu-te).
 
 ## Deel 1 – Python venv
@@ -55,7 +57,7 @@ Geautomatiseerd vanuit LABVM:
 
 ```bash
 export REPO_URL=https://github.com/GITHUB-GEBRUIKER/flask-deployment.git
-./scripts/deploy_venv_from_labvm.sh cisco@<router-externe-IP> 2222
+./scripts/deploy_venv_from_labvm.sh cisco@10.10.20.1 2222
 ```
 
 Stoppen: `bash ~/flaskapps/src/scripts/stop_venv_apps.sh`. Logs: `~/flaskapps/logs/`.
@@ -66,7 +68,7 @@ Stop eerst de venv-apps (poorten vrijmaken), dan vanuit LABVM:
 
 ```bash
 export REPO_URL=https://github.com/GITHUB-GEBRUIKER/flask-deployment.git
-./scripts/deploy_docker_from_labvm.sh cisco@<router-externe-IP> 2222
+./scripts/deploy_docker_from_labvm.sh cisco@10.10.20.1 2222
 ```
 
 Het script voert op de server uit: prep-script → `git pull` → `docker build` → oude containers
@@ -78,7 +80,7 @@ Handige commando's: `sudo docker ps`, `sudo docker logs flask-app`, `sudo docker
 
 ```bash
 ./tests/e2e_test.sh 10.123.0.254                    # intern (vanaf client-1 of de server)
-./tests/e2e_test.sh 10.123.0.254 <router-externe-IP> # intern + extern
+./tests/e2e_test.sh 10.123.0.254 10.10.20.1 # intern + extern
 ```
 
 ## Nieuwe versie uitrollen
