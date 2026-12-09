@@ -3,12 +3,8 @@
 Verbind eerst je pc met de VPN van de sandbox, open CML in je browser en start het lab.
 📸 = screenshot voor het portfolio.
 
-## 0. GitHub
-```bash
-cd flask-deployment
-git remote add origin https://github.com/<jouw-naam>/flask-deployment.git
-git push -u origin main
-```
+## 0. GitHub ✅ (gedaan)
+De code staat op https://github.com/Wass-ODSE/flask-deployement
 📸 de repository op github.com
 
 ## 1. router-1 (console in CML)
@@ -41,7 +37,7 @@ Voer de commando's uit `router/client-1-alpine.sh` en `router/server-1-tinycore.
 ## 5. Deel 1 – venv: deployment vanaf je pc
 ```bash
 ssh -p 2222 cisco@10.10.20.1 "hostname"       # test SSH via static PAT
-export REPO_URL=https://github.com/<jouw-naam>/flask-deployment.git
+export REPO_URL=https://github.com/Wass-ODSE/flask-deployement.git
 ./scripts/deploy_venv_from_labvm.sh cisco@10.10.20.1 2222
 ```
 📸 uitvoer van het script.

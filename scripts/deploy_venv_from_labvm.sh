@@ -10,7 +10,7 @@ set -e
 
 TARGET="${1:?Gebruik: $0 <user@server|local> [ssh-poort]}"
 SSH_PORT="${2:-22}"
-REPO_URL="${REPO_URL:-https://github.com/GITHUB-GEBRUIKER/flask-deployment.git}"
+REPO_URL="${REPO_URL:-https://github.com/Wass-ODSE/flask-deployement.git}"
 BRANCH="${BRANCH:-main}"
 
 REMOTE_SCRIPT=$(cat <<REMOTE

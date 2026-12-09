@@ -3,7 +3,7 @@
 set -e
 
 BASE_DIR="${BASE_DIR:-$HOME/flaskapps_docker}"
-REPO_URL="${REPO_URL:-https://github.com/GITHUB-GEBRUIKER/flask-deployment.git}"
+REPO_URL="${REPO_URL:-https://github.com/Wass-ODSE/flask-deployement.git}"
 BRANCH="${BRANCH:-main}"
 SRC="$BASE_DIR/src"
 APP_VERSION="${APP_VERSION:-}"

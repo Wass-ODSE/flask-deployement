@@ -48,7 +48,7 @@ Manueel op de server:
 
 ```bash
 sudo apt update && sudo apt install -y git python3 python3-pip python3-venv
-git clone https://github.com/GITHUB-GEBRUIKER/flask-deployment.git ~/flaskapps/src
+git clone https://github.com/Wass-ODSE/flask-deployement.git ~/flaskapps/src
 bash ~/flaskapps/src/scripts/prep_venv.sh
 bash ~/flaskapps/src/scripts/start_venv_apps.sh
 ```
@@ -56,7 +56,7 @@ bash ~/flaskapps/src/scripts/start_venv_apps.sh
 Geautomatiseerd vanuit LABVM:
 
 ```bash
-export REPO_URL=https://github.com/GITHUB-GEBRUIKER/flask-deployment.git
+export REPO_URL=https://github.com/Wass-ODSE/flask-deployement.git
 ./scripts/deploy_venv_from_labvm.sh cisco@10.10.20.1 2222
 ```
 
@@ -67,7 +67,7 @@ Stoppen: `bash ~/flaskapps/src/scripts/stop_venv_apps.sh`. Logs: `~/flaskapps/lo
 Stop eerst de venv-apps (poorten vrijmaken), dan vanuit LABVM:
 
 ```bash
-export REPO_URL=https://github.com/GITHUB-GEBRUIKER/flask-deployment.git
+export REPO_URL=https://github.com/Wass-ODSE/flask-deployement.git
 ./scripts/deploy_docker_from_labvm.sh cisco@10.10.20.1 2222
 ```
 
