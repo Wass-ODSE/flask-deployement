@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head><meta charset="utf-8"><title>Registreren - flask_app_login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <main class="card">
+    <h1>Registreren <span class="badge">v{{ version }}</span></h1>
+    {% for msg in get_flashed_messages() %}<p class="error">{{ msg }}</p>{% endfor %}
+    <form method="post">
+      <input name="username" placeholder="Gebruikersnaam" required>
+      <input name="password" type="password" placeholder="Wachtwoord (min. 6 tekens)" required>
+      <input name="password2" type="password" placeholder="Herhaal wachtwoord" required>
+      <button type="submit">Account aanmaken</button>
+    </form>
+    <p class="links">Al een account? <a href="/login">Inloggen</a></p>
+  </main>
+</body>
+</html>

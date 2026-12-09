@@ -10,12 +10,14 @@ APP_VERSION="${APP_VERSION:-}"
 DOCKER_BUILD_OPTS="${DOCKER_BUILD_OPTS:-}"   # optioneel, bv. "--network host" achter een proxy
 SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
 declare -A PORTS=( [flask_app]=5050 [flask_app_login]=5051 )
+# flask_app_login bewaart zijn gebruikersdatabase op de server (blijft bij een nieuwe deployment)
+declare -A VOLUMES=( [flask_app_login]="$BASE_DIR/data:/data" )
 
 # Eerst de code ophalen: dit script komt via ssh binnen (bash -s), dus prep_docker.sh
 # bestaat pas op de server nadat de repository gekloond is.
 echo "=== Stap 1: laatste versie van GitHub ophalen ==="
 command -v git >/dev/null || { $SUDO apt-get update -y; $SUDO apt-get install -y git; }
-mkdir -p "$BASE_DIR"
+mkdir -p "$BASE_DIR" "$BASE_DIR/data"
 if [ -d "$SRC/.git" ]; then
     git -C "$SRC" fetch --quiet origin && git -C "$SRC" reset --hard --quiet "origin/$BRANCH"
 else
@@ -45,7 +47,8 @@ for app in flask_app flask_app_login; do
 
     echo "=== Stap 5: nieuwe container starten ($port:$port) ==="
     $SUDO docker run -d --name "$container" --restart unless-stopped \
-        -p "$port:$port" ${APP_VERSION:+-e APP_VERSION=$APP_VERSION} "$image:latest" >/dev/null
+        -p "$port:$port" ${VOLUMES[$app]:+-v ${VOLUMES[$app]}} \
+        ${APP_VERSION:+-e APP_VERSION=$APP_VERSION} "$image:latest" >/dev/null
 done
 
 sleep 3

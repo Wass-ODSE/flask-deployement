@@ -5,12 +5,13 @@
 <body>
   <main class="card">
     <h1>Login <span class="badge">v{{ version }}</span></h1>
-    {% for msg in get_flashed_messages() %}<p class="error">{{ msg }}</p>{% endfor %}
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}<p class="{{ 'success' if cat == 'ok' else 'error' }}">{{ msg }}</p>{% endfor %}
     <form method="post">
       <input name="username" placeholder="Gebruikersnaam" required>
       <input name="password" type="password" placeholder="Wachtwoord" required>
       <button type="submit">Inloggen</button>
     </form>
+    <p class="links">Nog geen account? <a href="/register">Registreren</a></p>
   </main>
 </body>
 </html>
